@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - RoomBook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+  {{-- Navbar sesuai image_c4b496.png --}}
+  <nav class="bg-white border-b border-slate-100 px-10 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="bg-blue-600 p-2 rounded-lg text-white font-black italic">RB</div>
+      <span class="font-black italic uppercase text-blue-900 tracking-tighter">RoomBook</span>
+    </div>
+    <div class="flex items-center gap-8">
+      <a href="#" class="text-sm font-bold text-slate-400">Home</a>
+      <a href="#" class="text-sm font-bold text-slate-400">Room Schedule</a>
+      <a href="#" class="text-sm font-bold text-slate-400">Contact</a>
+      <div class="flex gap-2">
+        <div class="bg-blue-600 px-4 py-2 rounded-lg text-white text-xs font-bold uppercase">Admin Login</div>
+        <div class="text-slate-800 text-xs font-bold uppercase py-2">Login User</div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto p-10">
+    {{-- Banner Ungu --}}
+    <div class="bg-gradient-to-r from-blue-600 to-violet-500 rounded-2xl p-10 text-white mb-10 shadow-xl shadow-blue-100">
+      <h1 class="text-3xl font-bold mb-2">Selamat Datang! 👋</h1>
+      <p class="opacity-80">Kelola peminjaman ruang rapat Anda dengan mudah</p>
+    </div>
+
+    {{-- Action Cards --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <a href="/bookings/create" class="bg-white p-6 rounded-2xl border-2 border-blue-500 flex items-center gap-4 hover:shadow-lg transition-all">
+        <div class="bg-blue-50 p-4 rounded-xl text-blue-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor font-bold">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-800">Booking Baru</h3>
+          <p class="text-xs text-slate-400 font-medium">Pesan ruang rapat</p>
+        </div>
+      </a>
+
+      <a href="/calendar" class="bg-white p-6 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-lg transition-all">
+        <div class="bg-purple-50 p-4 rounded-xl text-purple-600 font-bold">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-800">Lihat Jadwal</h3>
+          <p class="text-xs text-slate-400 font-medium">Cek ketersediaan</p>
+        </div>
+      </a>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-lg transition-all">
+        <div class="bg-emerald-50 p-4 rounded-xl text-emerald-600 font-bold">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-800">Riwayat</h3>
+          <p class="text-xs text-slate-400 font-medium">Lihat history</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold text-slate-800">Booking Saya</h2>
+          <button class="text-blue-600 text-sm font-bold uppercase tracking-tight">Lihat Semua →</button>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-100 border-dashed p-20 text-center">
+          <p class="text-slate-400 font-medium mb-2">Belum ada booking</p>
+          <a href="/bookings/create" class="text-blue-600 font-bold text-sm">Buat Booking Pertama →</a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-slate-800 mb-6">Ruangan</h2>
+        <div class="space-y-4">
+          @each(room in rooms)
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 bg-slate-100 rounded-xl"></div>
+            <div>
+              <h4 class="font-bold text-slate-800 uppercase text-xs tracking-tight">{{ room.name }}</h4>
+              <p class="text-[10px] text-slate-400 font-bold uppercase">ID Ruang: {{ room.id }}</p>
+            </div>
+          </div>
+          @end
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

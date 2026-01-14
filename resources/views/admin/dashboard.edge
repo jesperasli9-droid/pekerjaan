@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com">
+
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>
+      Dashboard Admin - RoomBook
+    </title>
+  </head>
+  <body class="bg-slate-50 flex font-[Plus_Jakarta_Sans]">
+    <aside class="w-64 bg-white h-screen border-r border-slate-100 p-6 flex flex-col fixed">
+      <div class="flex items-center gap-3 mb-12">
+        <div class="bg-blue-600 p-2 rounded-lg text-white font-bold">
+          RB
+        </div>
+        <span class="font-extrabold text-slate-800 tracking-tight">AdminPanel</span>
+      </div>
+      <nav class="space-y-2">
+        <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-xl font-bold">
+          <span>📊</span>Dashboard
+      </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition"
+        >
+          <span>🏢</span>Kelola Ruangan
+      </a>
+      </nav>
+      <form action="/logout" method="POST">
+        {{ csrfField() }}
+  <button
+          type="submit"
+          class="flex items-center gap-3 px-4 py-3 text-rose-600 hover:bg-rose-50 rounded-xl transition-all"
+        >
+          <span>Keluar</span>
+        </button>
+      </form>
+    </aside>
+
+    <main class="ml-64 w-full p-10">
+      <header class="flex justify-between items-center mb-10">
+        <div>
+          <h1 class="text-3xl font-extrabold text-slate-900">
+            Data Peminjaman
+          </h1>
+          <p class="text-slate-500 text-sm">
+            Berikut adalah daftar permohonan penggunaan ruang rapat.
+          </p>
+        </div>
+        <div class="bg-white px-4 py-2 rounded-full border border-slate-100 flex items-center gap-3">
+          <div
+            class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold"
+          >
+            A
+          </div>
+          <span class="text-sm font-bold text-slate-700">Administrator</span>
+        </div>
+      </header>
+
+      <div class="bg-white rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-50 border-b border-slate-100">
+            <tr>
+              <th class="px-6 py-4 text-xs font-bold uppercase text-slate-400">
+                Peminjam
+              </th>
+              <th class="px-6 py-4 text-xs font-bold uppercase text-slate-400">
+                Status
+              </th>
+              <th class="px-6 py-4 text-xs font-bold uppercase text-slate-400">
+                Aksi
+              </th>
+              <th class="px-6 py-4 text-xs font-bold uppercase text-slate-400">
+                Ruangan
+              </th>
+              <th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 text-center">
+                Tanggal dan sesi
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(booking in bookings)
+              <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition">
+                <td class="px-6 py-4 font-medium text-slate-700">
+                  {{ booking.guest_name }}
+                </td>
+
+                <td class="px-6 py-4">
+                  <span
+                    class="px-3 py-1 rounded-full text-[10px] font-black uppercase
+      {{ booking.status === 'TERIMA' ? 'bg-emerald-100 text-emerald-600' :
+         booking.status === 'TOLAK' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600' }}"
+                  >
+                    {{ booking.status }}
+    </span>
+                </td>
+
+                <td class="px-6 py-4 text-slate-500 text-sm">
+                  {{-- Menggunakan kolom baru dari image_981735.jpg --}}
+                  <div class="font-bold text-slate-700">
+                    {{ booking.booking_date }}
+                  </div>
+                  <div class="text-xs">
+                    {{ booking.start_time }} - {{ booking.end_time }}
+                  </div>
+                </td>
+
+                <td class="px-6 py-4 text-slate-600 text-sm italic">
+                  Ruangan {{ booking.room_id }}
+                </td>
+
+                <td class="px-6 py-4 flex gap-2 justify-center">
+                  <form action="/admin/bookings/{{ booking.id }}/status" method="POST">
+                    {{ csrfField() }}
+      <input type="hidden" name="status" value="TERIMA" />
+                    <button
+                      class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold transition"
+                    >TERIMA</button>
+                  </form>
+
+                  <form action="/admin/bookings/{{ booking.id }}/status" method="POST">
+                    {{ csrfField() }}
+      <input type="hidden" name="status" value="TOLAK" />
+                    <button
+                      class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold transition"
+                    >TOLAK</button>
+                  </form>
+
+                  <form
+                    action="/admin/bookings/{{ booking.id }}/delete"
+                    method="POST"
+                    onsubmit="return confirm('Hapus data ini?')"
+                  >
+                    {{ csrfField() }}
+      <button
+                      class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold transition"
+                    >HAPUS</button>
+                  </form>
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<nav class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+        <span class="text-xl font-black text-slate-800 tracking-tighter uppercase italic">Room<span class="text-blue-600">Book</span></span>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="/" class="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+        <a href="/calendar" class="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Room Sechedule</a>
+        <a href="#kontak" class="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Contact</a>
+      </div>
+      <div class="hidden md:flex items-center space-x-8">
+       <a href="/login" class="px-5 py-2.5 bg-blue-600 text-white text-xs font-black rounded-xl hover:bg-blue-700 shadow-md transition-all">Admin Login</a>
+        <a href="/pengguna" class="block w-full text-center py-3 text-sm font-black hover:text-blue-700">Login User</a>
+
+      </div>
+
+      <div class="md:hidden flex items-center">
+        <button id="mobile-menu-button" class="p-2 rounded-lg bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-50 animate-in slide-in-from-top-2 duration-300">
+    <div class="px-4 pt-2 pb-6 space-y-2">
+      <a href="/" class="block px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600">Home</a>
+      <a href="/calendar" class="block px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600">Room Schedule</a>
+      <a href="/bookings/create" class="block px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600">Borrow a Room</a>
+      <div class="pt-4">
+        <a href="/login" class="block w-full text-center py-3 bg-blue-600 text-white text-sm font-black rounded-xl shadow-lg">Admin Login</a>
+        <a href="/pengguna" class="block w-full text-center py-3 text-sm font-black hover:text-blue-800">Login User</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+</script>
